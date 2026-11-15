@@ -28,4 +28,5 @@ jobs:
       - uses: DeterminateSystems/magic-nix-cache-action@main
 
       - name: Run bcvk bats tests
-        run: nix run .#base
+        working-directory: tests
+        run: nix run .#fedora-bootc.base

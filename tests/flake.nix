@@ -1,9 +1,15 @@
 {
   inputs = {
+    # caliga
     nix-caliga.url = "path:..";
     nix-caliga.inputs.nixpkgs.follows = "nixpkgs";
+    # nixpkgs
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # prefetcher
     bootc-image-prefetcher.url = "github:nix-caliga/bootc-image-prefetcher";
+    # home manager
+    home-manager.url = "github:nix-community/home-manager";
+    home-manager.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
@@ -11,6 +17,7 @@
       nixpkgs,
       nix-caliga,
       bootc-image-prefetcher,
+      home-manager,
       ...
     }:
     let
@@ -22,6 +29,7 @@
         inherit pkgs;
         caliga = nix-caliga;
         pins = bootc-image-prefetcher.pins;
+        inherit home-manager;
       };
     in
     {

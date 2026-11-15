@@ -1,6 +1,11 @@
 # runner: legacyPackages.x86_64-linux.<image>.<name> (nix run .#<image>.<name>)
 # base images: ./images.nix
-{ pkgs, caliga, pins }:
+{
+  pkgs,
+  caliga,
+  pins,
+  home-manager,
+}:
 let
   lib = pkgs.lib;
   images = import ./lib/images.nix { inherit pkgs lib caliga; };
@@ -16,8 +21,8 @@ let
         bats = { };
         tests = [ ];
       }
-      # make lib available
-      // import (./modules + "/${file}") { inherit lib; }
+      # make lib and home-manager available
+      // import (./modules + "/${file}") { inherit lib home-manager; }
     )
   ) (builtins.readDir ./modules);
 
