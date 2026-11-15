@@ -1,13 +1,13 @@
 {
   pkgs,
   lib,
-  self,
+  caliga,
 }:
 {
   mkImage =
     { name, modules }:
     let
-      eval = self.lib.makeCaligaConfigurations {
+      eval = caliga.lib.makeCaligaConfigurations {
         inherit pkgs;
         modules = modules ++ [
           {

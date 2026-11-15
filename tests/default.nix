@@ -1,9 +1,9 @@
 # runner: legacyPackages.x86_64-linux.<image>.<name> (nix run .#<image>.<name>)
 # base images: ./images.nix
-{ pkgs, self }:
+{ pkgs, caliga, pins }:
 let
   lib = pkgs.lib;
-  images = import ./lib/images.nix { inherit pkgs lib self; };
+  images = import ./lib/images.nix { inherit pkgs lib caliga; };
   runner = import ./lib/runner.nix { inherit pkgs lib; };
 
   # tests/modules/<name>.nix: { modules, bats, tests }
@@ -61,5 +61,5 @@ in
         bats = mkBats test t.bats;
       }
     ) tests
-  ) (import ./images.nix);
+  ) (import ./images.nix { inherit pins; });
 }

@@ -1,0 +1,60 @@
+{
+  "nodes": {
+    "bootc-image-prefetcher": {
+      "locked": {
+        "lastModified": 1794530084,
+        "narHash": "sha256-HhDZPLWtx31Ql95vwF0XEA65uZna+BaWhh2/yqXPPFs=",
+        "owner": "nix-caliga",
+        "repo": "bootc-image-prefetcher",
+        "rev": "36c3a62a4b5066200266df8a00f5aa5871790c99",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-caliga",
+        "repo": "bootc-image-prefetcher",
+        "type": "github"
+      }
+    },
+    "nix-caliga": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "path": "..",
+        "type": "path"
+      },
+      "original": {
+        "path": "..",
+        "type": "path"
+      },
+      "parent": []
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1777954456,
+        "narHash": "sha256-hGdgeU2Nk87RAuZyYjyDjFL6LK7dAZN5RE9+hrDTkDU=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "549bd84d6279f9852cae6225e372cc67fb91a4c1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "bootc-image-prefetcher": "bootc-image-prefetcher",
+        "nix-caliga": "nix-caliga",
+        "nixpkgs": "nixpkgs"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
