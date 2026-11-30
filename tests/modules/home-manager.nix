@@ -14,7 +14,7 @@
         home-manager.useGlobalPkgs = true;
         home-manager.useUserPackages = true;
         home-manager.users.caliga-test = {
-          home.stateVersion = "26.05";
+          home.stateVersion = "25.11";
           home.file."caliga-hm-test".text = "hello";
           home.packages = [ pkgs.figlet ];
           programs.git = {

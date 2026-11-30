@@ -8,7 +8,7 @@
 
       caliga.os = "fedora";
       environment.systemPackages = [ pkgs.bats ];
-      system.stateVersion = "26.05";
+      system.stateVersion = "25.11";
     };
 
   almalinux =
@@ -18,6 +18,6 @@
 
       caliga.os = "fedora";
       environment.systemPackages = [ pkgs.bats ];
-      system.stateVersion = "26.05";
+      system.stateVersion = "25.11";
     };
 }
