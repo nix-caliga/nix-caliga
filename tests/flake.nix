@@ -4,7 +4,7 @@
     nix-caliga.url = "path:..";
     nix-caliga.inputs.nixpkgs.follows = "nixpkgs";
     # nixpkgs
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     # prefetcher
     bootc-image-prefetcher.url = "github:nix-caliga/bootc-image-prefetcher";
     # home manager

@@ -4,11 +4,11 @@
   fedora-bootc =
     { pkgs, ... }:
     {
-      layeredImage.fromImage = pkgs.dockerTools.pullImage pins.fedora-bootc.mirror."44";
+      layeredImage.fromImage = pkgs.dockerTools.pullImage pins.fedora-bootc."45";
 
       caliga.os = "fedora";
       environment.systemPackages = [ pkgs.bats ];
-      system.stateVersion = "25.11";
+      system.stateVersion = "26.05";
     };
 
   almalinux =
@@ -18,6 +18,6 @@
 
       caliga.os = "fedora";
       environment.systemPackages = [ pkgs.bats ];
-      system.stateVersion = "25.11";
+      system.stateVersion = "26.05";
     };
 }

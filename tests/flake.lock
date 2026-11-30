@@ -2,11 +2,11 @@
   "nodes": {
     "bootc-image-prefetcher": {
       "locked": {
-        "lastModified": 1794530084,
-        "narHash": "sha256-HhDZPLWtx31Ql95vwF0XEA65uZna+BaWhh2/yqXPPFs=",
+        "lastModified": 1795958164,
+        "narHash": "sha256-Ft4DQngJCsNCXQRO+wG90S07KJPhcSN2PB6dmCswuac=",
         "owner": "nix-caliga",
         "repo": "bootc-image-prefetcher",
-        "rev": "36c3a62a4b5066200266df8a00f5aa5871790c99",
+        "rev": "26ac42c3162ee7aed86cb430220ee47887a0a5e2",
         "type": "github"
       },
       "original": {
@@ -53,16 +53,16 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1777954456,
-        "narHash": "sha256-hGdgeU2Nk87RAuZyYjyDjFL6LK7dAZN5RE9+hrDTkDU=",
+        "lastModified": 1795745122,
+        "narHash": "sha256-Gja9/QSid9d+cZFxkfouWo1V75Sm04sSFXQ9ZpwERXs=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "549bd84d6279f9852cae6225e372cc67fb91a4c1",
+        "rev": "2ced669bc364aaadc953d5891c0d3edb6f521a00",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
-        "ref": "nixos-unstable",
+        "ref": "nixos-26.05",
         "repo": "nixpkgs",
         "type": "github"
       }

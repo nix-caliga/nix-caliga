@@ -6,6 +6,7 @@
       name,
       image,
       bats,
+      ...
     }:
     pkgs.writeShellApplication {
       name = "caliga-test-${name}";
@@ -55,7 +56,79 @@
         logs="$(podman logs "$VM" 2>&1)"
         echo "$logs"
 
+        if [ -n "''${CALIGA_TEST_LOG:-}" ]; then
+          echo "$logs" > "$CALIGA_TEST_LOG"
+        fi
+
         rc="$(grep -oP 'CALIGA_TEST_EXIT:\K[0-9]+' <<< "$logs" | tail -1)"
+        exit "$rc"
+      '';
+    };
+
+  mkLibvirtRunner =
+    {
+      name,
+      image,
+      bats,
+      # if host=true, tests run via bcvk libvirt ssh "$VM"
+      host ? false,
+    }:
+    pkgs.writeShellApplication {
+      name = "caliga-test-libvirt-${name}";
+      runtimeInputs = [
+        pkgs.podman
+        pkgs.coreutils
+      ]
+      ++ lib.optionals host [
+        pkgs.bats
+        pkgs.jq
+      ];
+      text = ''
+        VM="caliga-test-libvirt-${name}"
+        IMAGE="localhost/caliga-tests:${name}"
+
+        # shellcheck disable=SC2329
+        cleanup() {
+          bcvk libvirt rm --force "$VM" >/dev/null 2>&1 || true
+        }
+        trap cleanup EXIT
+        bcvk libvirt rm --force "$VM" >/dev/null 2>&1 || true
+
+        echo "Streaming image into podman"
+        ${image} | podman load -q
+
+        echo "Booting $VM & executing ${name}"
+        bcvk libvirt run --name "$VM" --filesystem ext4 --root-size 10G "$IMAGE"
+
+        echo "Polling SSH..."
+        for _ in $(seq 1 60); do
+          if bcvk libvirt ssh "$VM" -- true 2>/dev/null; then
+            break
+          fi
+          sleep 5
+        done
+
+        set +e
+        ${
+          if host then
+            ''
+              export VM
+              logs="$(bats ${bats} 2>&1)"
+            ''
+          else
+            ''
+              bcvk libvirt ssh "$VM" -- bash -c "cat > /tmp/test.bats" < ${bats}
+              logs="$(bcvk libvirt ssh "$VM" -- bats /tmp/test.bats 2>&1)"
+            ''
+        }
+        rc=$?
+        set -e
+        echo "$logs"
+
+        if [ -n "''${CALIGA_TEST_LOG:-}" ]; then
+          echo "$logs" > "$CALIGA_TEST_LOG"
+        fi
+
         exit "$rc"
       '';
     };

@@ -11,7 +11,7 @@ let
   images = import ./lib/images.nix { inherit pkgs lib caliga; };
   runner = import ./lib/runner.nix { inherit pkgs lib; };
 
-  # tests/modules/<name>.nix: { modules, bats, tests }
+  # tests/modules/<name>.nix: { modules, bats, tests, libvirt, host }
   # tests are the names of other tests to merge in
   testConfig = lib.mapAttrs' (
     file: _:
@@ -20,9 +20,10 @@ let
         modules = [ ];
         bats = { };
         tests = [ ];
+        libvirt = false;
+        host = false;
       }
-      # make lib and home-manager available
-      // import (./modules + "/${file}") { inherit lib home-manager; }
+      // import (./modules + "/${file}") { inherit lib home-manager pins; }
     )
   ) (builtins.readDir ./modules);
 
@@ -34,6 +35,8 @@ let
     {
       modules = t.modules ++ lib.concatMap (test: test.modules) included;
       bats = lib.foldl' (merged: test: merged // test.bats) { } included // t.bats;
+      libvirt = t.libvirt || lib.any (test: test.libvirt) included;
+      host = t.host || lib.any (test: test.host) included;
     };
 
   mkBats =
@@ -51,20 +54,48 @@ let
     );
 
   tests = lib.mapAttrs (_: mergeTests) testConfig;
+
+  mkAggregate =
+    image: name: drvs:
+    pkgs.writeShellApplication {
+      name = "caliga-test-${image}-${name}";
+      text = ''
+        failed=0
+        ${lib.concatMapStrings (drv: ''
+          echo "== ${drv.name}"
+          ${lib.getExe drv} || failed=1
+        '') drvs}
+        exit "$failed"
+      '';
+    };
+
+  mkTest =
+    image: imageModule: name: t:
+    let
+      mk = if t.libvirt || t.host then runner.mkLibvirtRunner else runner.mkRunner;
+    in
+    mk {
+      name = "${image}-${name}";
+      image = images.mkImage {
+        name = "${image}-${name}";
+        modules = [ imageModule ] ++ t.modules;
+      };
+      bats = mkBats name t.bats;
+      inherit (t) host;
+    };
 in
 {
   legacyPackages = lib.mapAttrs (
     image: imageModule:
-    lib.mapAttrs (
-      test: t:
-      runner.mkRunner {
-        name = "${image}-${test}";
-        image = images.mkImage {
-          name = "${image}-${test}";
-          modules = [ imageModule ] ++ t.modules;
-        };
-        bats = mkBats test t.bats;
-      }
-    ) tests
+    let
+      runners = lib.mapAttrs (mkTest image imageModule) tests;
+      fast = lib.attrValues (lib.filterAttrs (n: _: !tests.${n}.libvirt && !tests.${n}.host) runners);
+      all = lib.attrValues runners;
+    in
+    runners
+    // {
+      fast = mkAggregate image "fast" fast;
+      all = mkAggregate image "all" all;
+    }
   ) (import ./images.nix { inherit pins; });
 }
