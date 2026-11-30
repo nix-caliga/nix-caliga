@@ -5,6 +5,7 @@
       caliga.core.users.enable = true;
       caliga.core.systemd.enable = true;
       caliga.core.etc-usr.enable = true;
+      caliga.core.tmpfiles.enable = true;
 
       users.groups.caliga-group = { };
       users.users.caliga-test = {

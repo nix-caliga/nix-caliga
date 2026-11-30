@@ -39,6 +39,10 @@
         assertion = config.caliga.core.etc-usr.enable;
         message = "caliga.core.users.enable requires caliga.core.etc-usr.enable = true";
       }
+      {
+        assertion = config.caliga.core.tmpfiles.enable;
+        message = "caliga.core.users.enable requires caliga.core.tmpfiles.enable = true";
+      }
     ];
 
     warnings =
