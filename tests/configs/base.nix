@@ -2,8 +2,8 @@
 {
   layeredImage.fromImage = pkgs.dockerTools.pullImage {
     imageName = "quay.io/fedora/fedora-bootc";
-    imageDigest = "sha256:dc1055df531e11ea6753af22414cb7ff217023e93d68cca3f92198df6214f9ee";
-    hash = "sha256-i0TI2SO9O7Zi5Ni07bZrB8jJxsAnjM4/095rjT0iuIw=";
+    imageDigest = "sha256:b3f3896fdefc7e6b285a0df0667338e4438da8ad82cb8dbd9625ab34e8f35903";
+    hash = "sha256-uME3d02FImrz3V/zLPdc73oo2LGSHm7WRbGTL17ianI=";
     finalImageName = "quay.io/fedora/fedora-bootc";
     finalImageTag = "44";
   };
