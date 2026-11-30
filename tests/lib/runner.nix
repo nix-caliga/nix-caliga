@@ -1,12 +1,11 @@
 # name + test image + test file
-{ pkgs, lib }:
+{ pkgs }:
 {
   mkRunner =
     {
       name,
       image,
       bats,
-      ...
     }:
     pkgs.writeShellApplication {
       name = "caliga-test-${name}";
@@ -70,16 +69,12 @@
       name,
       image,
       bats,
-      # if host=true, tests run via bcvk libvirt ssh "$VM"
-      host ? false,
     }:
     pkgs.writeShellApplication {
       name = "caliga-test-libvirt-${name}";
       runtimeInputs = [
         pkgs.podman
         pkgs.coreutils
-      ]
-      ++ lib.optionals host [
         pkgs.bats
         pkgs.jq
       ];
@@ -109,18 +104,8 @@
         done
 
         set +e
-        ${
-          if host then
-            ''
-              export VM
-              logs="$(bats ${bats} 2>&1)"
-            ''
-          else
-            ''
-              bcvk libvirt ssh "$VM" -- bash -c "cat > /tmp/test.bats" < ${bats}
-              logs="$(bcvk libvirt ssh "$VM" -- bats /tmp/test.bats 2>&1)"
-            ''
-        }
+        export VM
+        logs="$(bats ${bats} 2>&1)"
         rc=$?
         set -e
         echo "$logs"

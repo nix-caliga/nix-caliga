@@ -9,9 +9,9 @@
 let
   lib = pkgs.lib;
   images = import ./lib/images.nix { inherit pkgs lib caliga; };
-  runner = import ./lib/runner.nix { inherit pkgs lib; };
+  runner = import ./lib/runner.nix { inherit pkgs; };
 
-  # tests/modules/<name>.nix: { modules, bats, tests, libvirt, host }
+  # tests/modules/<name>.nix: { modules, bats, tests, host }
   # tests are the names of other tests to merge in
   testConfig = lib.mapAttrs' (
     file: _:
@@ -20,7 +20,6 @@ let
         modules = [ ];
         bats = { };
         tests = [ ];
-        libvirt = false;
         host = false;
       }
       // import (./modules + "/${file}") { inherit lib home-manager pins; }
@@ -35,7 +34,6 @@ let
     {
       modules = t.modules ++ lib.concatMap (test: test.modules) included;
       bats = lib.foldl' (merged: test: merged // test.bats) { } included // t.bats;
-      libvirt = t.libvirt || lib.any (test: test.libvirt) included;
       host = t.host || lib.any (test: test.host) included;
     };
 
@@ -72,7 +70,7 @@ let
   mkTest =
     image: imageModule: name: t:
     let
-      mk = if t.libvirt || t.host then runner.mkLibvirtRunner else runner.mkRunner;
+      mk = if t.host then runner.mkLibvirtRunner else runner.mkRunner;
     in
     mk {
       name = "${image}-${name}";
@@ -81,7 +79,6 @@ let
         modules = [ imageModule ] ++ t.modules;
       };
       bats = mkBats name t.bats;
-      inherit (t) host;
     };
 in
 {
@@ -89,7 +86,7 @@ in
     image: imageModule:
     let
       runners = lib.mapAttrs (mkTest image imageModule) tests;
-      fast = lib.attrValues (lib.filterAttrs (n: _: !tests.${n}.libvirt && !tests.${n}.host) runners);
+      fast = lib.attrValues (lib.filterAttrs (n: _: !tests.${n}.host) runners);
       all = lib.attrValues runners;
     in
     runners
