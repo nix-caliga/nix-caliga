@@ -26,7 +26,10 @@
     )
   ];
   bats = {
-    "home-manager - home.file" = "grep -x hello ~caliga-test/caliga-hm-test";
+    "home-manager - home.file" = ''
+      systemctl start 'home-manager-caliga\x2dtest.service'
+      grep -x hello ~caliga-test/caliga-hm-test
+    '';
     "home-manager - program config" = ''grep "Caliga Test" ~caliga-test/.config/git/config'';
     "home-manager - package in user PATH" = "runuser -l caliga-test -c 'figlet hi'";
     "home-manager - package not in root PATH" = "! command -v figlet";
