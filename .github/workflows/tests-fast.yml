@@ -17,6 +17,8 @@ jobs:
       - uses: actions/checkout@v7
 
       - uses: bootc-dev/actions/bootc-host-setup@main
+        with:
+          libvirt: "true"
 
       - uses: DeterminateSystems/nix-installer-action@main
 
