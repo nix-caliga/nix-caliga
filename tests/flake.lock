@@ -2,11 +2,11 @@
   "nodes": {
     "bootc-image-prefetcher": {
       "locked": {
-        "lastModified": 1795958164,
-        "narHash": "sha256-Ft4DQngJCsNCXQRO+wG90S07KJPhcSN2PB6dmCswuac=",
+        "lastModified": 1796204903,
+        "narHash": "sha256-Puv3ArWzGVlW2lMXcmxR8vaah8AOiqBNbuJhduwW6Z0=",
         "owner": "nix-caliga",
         "repo": "bootc-image-prefetcher",
-        "rev": "26ac42c3162ee7aed86cb430220ee47887a0a5e2",
+        "rev": "3ae4d99f6b6887f37ea6544d1a925a61161cce52",
         "type": "github"
       },
       "original": {
