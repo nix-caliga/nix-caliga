@@ -12,7 +12,7 @@
   bats = {
     "nix_daemon - socket" = "systemctl is-active nix-daemon.socket";
     "nix_daemon - overlay" = ''
-      [ "$(findmnt -no FSTYPE /nix)" = overlay ]
+      [ "$(findmnt -no FSTYPE /nix/store)" = overlay ]
       [ -w /nix/store ]
     '';
     "nix_daemon - image store paths" = ''nix path-info --store daemon "$(command -v nix)"'';
