@@ -4,7 +4,7 @@
   fedora-bootc =
     { pkgs, ... }:
     {
-      layeredImage.fromImage = pkgs.dockerTools.pullImage pins.fedora-bootc."45";
+      layeredImage.fromImage = pkgs.dockerTools.pullImage pins.fedora-bootc.mirror."45";
 
       caliga.os = "fedora";
       environment.systemPackages = [ pkgs.bats ];
