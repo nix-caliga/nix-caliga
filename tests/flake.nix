@@ -10,6 +10,9 @@
     # home manager
     home-manager.url = "github:nix-community/home-manager/release-25.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
+    # agenix
+    agenix.url = "github:ryantm/agenix";
+    agenix.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
@@ -18,6 +21,7 @@
       nix-caliga,
       bootc-image-prefetcher,
       home-manager,
+      agenix,
       ...
     }:
     let
@@ -29,7 +33,7 @@
         inherit pkgs;
         caliga = nix-caliga;
         pins = bootc-image-prefetcher.pins;
-        inherit home-manager;
+        inherit home-manager agenix;
       };
     in
     {

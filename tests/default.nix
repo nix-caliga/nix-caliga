@@ -5,6 +5,7 @@
   caliga,
   pins,
   home-manager,
+  agenix,
 }:
 let
   lib = pkgs.lib;
@@ -22,7 +23,7 @@ let
         tests = [ ];
         host = false;
       }
-      // import (./modules + "/${file}") { inherit lib home-manager pins; }
+      // import (./modules + "/${file}") { inherit lib home-manager agenix pins; }
     )
   ) (builtins.readDir ./modules);
 
