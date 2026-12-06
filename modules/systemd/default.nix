@@ -1,5 +1,3 @@
-# builds /usr/lib/systemd/system for layeredImage.contents.
-# follows NixOS generateUnits; adds: systemd.defaultUnit option, unit masking
 {
   lib,
   config,
@@ -54,7 +52,7 @@ let
               cp -L $i/$fn "$dir"/$fn.d/overrides.conf
             fi
           else
-            cp -L $i/$fn "$dir"/
+            cp -rL $i/$fn "$dir"/
           fi
         done
 
