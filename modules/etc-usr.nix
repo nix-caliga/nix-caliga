@@ -121,6 +121,11 @@ let
         )
       );
     };
+  # the build sandbox doesnt have declared users and groups, map names to ids from users.users/users.groups
+  # will fail for ids that are not declared
+  uids = { root = "+0"; } // lib.mapAttrs (_: u: "+${toString u.uid}") config.users.users;
+  gids = { root = "+0"; } // lib.mapAttrs (_: g: "+${toString g.gid}") config.users.groups;
+  owner = f: "-o ${uids.${f.user} or f.user} -g ${gids.${f.group} or f.group}";
   # real files are placed with fakeRootCommands
   mkFakeRootCommands =
     prefix: files:
@@ -130,10 +135,10 @@ let
           mkdir -p ${prefix}/${f.target}
           for file in $(find -L ${f.source} -type f); do
             rel="''${file#${f.source}/}"
-            install -D -m ${f.mode} -o ${f.user} -g ${f.group} "$file" "${prefix}/${f.target}/$rel"
+            install -D -m ${f.mode} ${owner f} "$file" "${prefix}/${f.target}/$rel"
           done
         else
-          install -D -m ${f.mode} -o ${f.user} -g ${f.group} ${f.source} ${prefix}/${f.target}
+          install -D -m ${f.mode} ${owner f} ${f.source} ${prefix}/${f.target}
         fi
       '') files
     );
@@ -190,8 +195,25 @@ in
       hasUsrSymlink = usrParts.symlink != { };
       hasEtcFile = etcParts.file != { };
       hasUsrFile = usrParts.file != { };
+
+      # user/group names need a declared id, so every owner must be declared
+      owners = lib.concatMap (f: [
+        (uids.${f.user} or f.user)
+        (gids.${f.group} or f.group)
+      ]) (lib.attrValues etcParts.file ++ lib.attrValues usrParts.file);
+      unresolved = lib.filter (id: builtins.match "\\+[0-9]+" id == null) owners;
     in
     lib.mkIf config.caliga.core.etc-usr.enable {
+      assertions = [
+        {
+          assertion = unresolved == [ ];
+          message = ''
+            environment.etc/environment.usr user and group names must be declared in `users.users`/`users.groups` with a uid/gid
+            requires caliga.core.users.enable, or use uid/gid instead. Unresolved: ${lib.concatStringsSep ", " unresolved}
+          '';
+        }
+      ];
+
       warnings =
         lib.optional (
           (hasEtcSymlink || hasUsrSymlink)
