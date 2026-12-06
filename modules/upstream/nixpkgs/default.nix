@@ -64,6 +64,13 @@
           type = lib.types.listOf lib.types.str;
           default = [ ];
         };
+        options.kernelPackages = lib.mkOption {
+          type = lib.types.raw;
+          default = {
+            kernel.version = "stub";
+          };
+          description = "Stub.";
+        };
       };
       default = { };
       description = "Stub.";
